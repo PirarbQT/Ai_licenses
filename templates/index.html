@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlateScope OCR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sarabun:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="bg-ornament bg-1"></div>
+  <div class="bg-ornament bg-2"></div>
+
+  <main class="app-shell">
+    <section class="hero-card reveal-up">
+      <div class="brand-row">
+        <span class="brand-dot"></span>
+        <p>PlateScope OCR</p>
+      </div>
+      <h1>ระบบตรวจสอบป้ายทะเบียนรถ</h1>
+      <p class="hero-subtitle">อัปโหลดภาพจากมือถือหรือกล้องวงจร แล้วให้โมเดลอ่านหมายเลขทะเบียนพร้อมข้อมูลจังหวัดแบบเรียลไทม์</p>
+
+      <div class="hero-pills">
+        <span>YOLO OCR</span>
+        <span>Thai Plates</span>
+        <span>Fast Inference</span>
+      </div>
+    </section>
+
+    <section class="upload-card reveal-up-delay">
+      <form id="uploadForm" class="upload-form">
+        <label for="imageInput" class="dropzone" id="dropzone">
+          <input id="imageInput" name="image" type="file" accept="image/*" hidden>
+          <div class="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 16V5M12 5L8.5 8.5M12 5L15.5 8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 14.5V16.25C6 17.7688 7.23122 19 8.75 19H15.25C16.7688 19 18 17.7688 18 16.25V14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h2>ลากรูปป้ายทะเบียนมาวางที่นี่</h2>
+          <p id="uploadHint">รองรับ JPG, PNG, WEBP หรือคลิกเพื่อเลือกรูป</p>
+        </label>
+
+        <div class="action-row">
+          <button class="submit-btn" type="submit">
+            <span class="btn-text">เริ่มตรวจสอบ</span>
+            <span class="btn-loader" aria-hidden="true"></span>
+          </button>
+        </div>
+      </form>
+
+      <p class="status" id="statusText"></p>
+      <p class="note">ผลลัพธ์เป็นการประเมินจากโมเดล และอาจคลาดเคลื่อนในภาพที่เบลอหรือป้ายมีขนาดเล็กมาก</p>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="resultModal">
+    <div class="result-card">
+      <button class="close-btn" id="closeModal" type="button" aria-label="close">×</button>
+
+      <div class="preview-frame">
+        <img id="previewImage" class="preview" alt="ภาพที่อัปโหลด">
+      </div>
+
+      <section class="plate-result">
+        <p>ผลลัพธ์การอ่าน</p>
+        <h3 id="plateNumber">-</h3>
+      </section>
+
+      <section class="meta-grid">
+        <article>
+          <span>จังหวัด</span>
+          <strong id="province">-</strong>
+        </article>
+        <article>
+          <span>ประเภท</span>
+          <strong id="vehicleType">-</strong>
+        </article>
+        <article>
+          <span>สีป้าย</span>
+          <strong id="plateColor">-</strong>
+        </article>
+        <article>
+          <span>การใช้งาน</span>
+          <strong id="usage">-</strong>
+        </article>
+      </section>
+
+      <div class="result-foot">
+        <p class="confidence">ความมั่นใจเฉลี่ย <strong id="confidence">0</strong>%</p>
+        <button class="retry-btn" id="retryBtn" type="button">ตรวจสอบรูปใหม่</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
