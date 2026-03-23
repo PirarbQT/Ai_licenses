@@ -152,6 +152,52 @@ body {
   gap: 14px;
 }
 
+.source-switch {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.source-btn,
+.secondary-btn {
+  border: 1px solid #c4d3e9;
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: #f8fbff;
+  color: #1d365f;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.source-btn:hover,
+.secondary-btn:hover {
+  transform: translateY(-1px);
+  border-color: #2c76df;
+  box-shadow: 0 8px 18px rgba(20, 91, 186, 0.12);
+}
+
+.source-btn:disabled,
+.secondary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.source-btn.active {
+  border-color: transparent;
+  background: linear-gradient(132deg, rgba(13, 79, 203, 0.92), rgba(0, 166, 232, 0.85));
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(19, 93, 188, 0.22);
+}
+
+.source-panel,
+.camera-panel {
+  display: grid;
+}
+
 .dropzone {
   border: 1.5px dashed #a9bedf;
   border-radius: 18px;
@@ -200,6 +246,69 @@ body {
   margin: 8px 0 0;
   font-size: 14px;
   color: var(--muted);
+}
+
+.camera-panel {
+  gap: 12px;
+}
+
+.camera-stage {
+  position: relative;
+  min-height: 270px;
+  border: 1.5px dashed #a9bedf;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(243, 248, 255, 0.88));
+}
+
+.camera-preview {
+  width: 100%;
+  min-height: 270px;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #dce9fb;
+}
+
+.camera-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 26px;
+}
+
+.camera-placeholder h2 {
+  margin: 0;
+  font-size: clamp(22px, 2.3vw, 30px);
+  color: #132949;
+}
+
+.camera-placeholder p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.camera-icon {
+  margin-bottom: 14px;
+}
+
+.camera-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.secondary-btn {
+  background: linear-gradient(180deg, #ffffff, #eef5ff);
+}
+
+.secondary-btn.hidden {
+  display: none;
 }
 
 .action-row {
@@ -442,6 +551,8 @@ body {
 }
 
 @media (max-width: 560px) {
+  .source-switch,
+  .camera-actions,
   .meta-grid {
     grid-template-columns: 1fr;
   }
